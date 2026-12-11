@@ -26,9 +26,24 @@ for ip_address, count in failed_logins.items():
     print(ip_address, "-", count, "failed attempts")
 
 # Detect suspicious logs
-print("\n SUSPICIOUS LOGS")
+print("\nSUSPICIOUS LOGS")
 print("---------------")
 
 for ip_address, count in failed_logins.items():
     if count >= 5:
-        print("WARNING:", ip_address, "has", count, "failed attempts")
+        print("WARNING:", ip_address, "has", count, "failed attempts.")
+        suspicious_count += 1
+
+if suspicious_count == 0:
+    print("No suspicious activity detected.")
+
+# Create security report based on logs
+total_failed = sum(failed_logins.values())
+
+print("\nSECURITY REPORT")
+print("--------------------")
+print("Total failed login attempts:", total_failed)
+print("Unique IP addresses:", len(failed_logins))
+print("Suspicious IP addresses:", suspicious_count)
+
+print("\nFinished Report.")
