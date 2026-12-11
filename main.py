@@ -29,6 +29,8 @@ for ip_address, count in failed_logins.items():
 print("\nSUSPICIOUS LOGS")
 print("---------------")
 
+suspicious_count = 0
+
 for ip_address, count in failed_logins.items():
     if count >= 5:
         print("WARNING:", ip_address, "has", count, "failed attempts.")
